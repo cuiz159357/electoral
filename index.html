@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ALBA — Panel de métricas (simulacro)</title>
+    <title>100 % UMSA — Panel de métricas (simulacro)</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link
         href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
@@ -12,18 +12,18 @@
     <script src="./chart.umd.min.js"></script>
     <style>
         :root {
-            --night: #161A33;
-            --dusk: #3B3768;
-            --horizon: #7C5CA6;
-            --dawn: #E8794A;
-            --gold: #F0B429;
-            --mist: #EDEAE3;
-            --paper: #FBF9F5;
-            --ok: #3E8F6E;
-            --bad: #C4483C;
-            --ink: #1D1B2E;
-            --muted: #6B6785;
-            --line: rgba(28, 24, 60, 0.10);
+            --night: #3D0000;
+            --dusk: #6B0A0A;
+            --horizon: #A31212;
+            --dawn: #D62828;
+            --gold: #FFFFFF;
+            --mist: #FDEDEA;
+            --paper: #FFFCFB;
+            --ok: #1E7A46;
+            --bad: #A31212;
+            --ink: #2B0B0B;
+            --muted: #8C6B6B;
+            --line: rgba(90, 10, 10, 0.10);
             --radius: 14px;
         }
 
@@ -71,9 +71,9 @@
         .hero {
             position: relative;
             overflow: hidden;
-            background: linear-gradient(180deg, var(--night) 0%, var(--dusk) 46%, var(--horizon) 78%, var(--dawn) 100%);
+            background: linear-gradient(180deg, var(--night) 0%, var(--dusk) 38%, var(--horizon) 70%, var(--dawn) 100%);
             color: var(--paper);
-            padding: 56px 6vw 0 6vw;
+            padding: 56px 6vw 46px 6vw;
         }
 
         .hero-top {
@@ -97,7 +97,7 @@
             height: 11px;
             border-radius: 50%;
             background: var(--gold);
-            box-shadow: 0 0 0 4px rgba(240, 180, 41, 0.18);
+            box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.18);
             display: inline-block;
         }
 
@@ -111,7 +111,7 @@
         .brand span {
             font-family: 'JetBrains Mono', monospace;
             font-size: 11px;
-            color: rgba(251, 249, 245, 0.6);
+            color: rgba(255, 255, 255, 0.65);
             text-transform: uppercase;
             letter-spacing: .08em;
         }
@@ -119,7 +119,7 @@
         .hero-meta {
             font-family: 'JetBrains Mono', monospace;
             font-size: 11.5px;
-            color: rgba(251, 249, 245, 0.65);
+            color: rgba(255, 255, 255, 0.65);
             text-align: right;
             line-height: 1.6;
         }
@@ -129,7 +129,7 @@
             grid-template-columns: 1.15fr 0.85fr;
             gap: 40px;
             align-items: end;
-            padding: 36px 0 0 0;
+            padding: 36px 0 18px 0;
             position: relative;
             z-index: 2;
         }
@@ -157,7 +157,7 @@
         .hero-claim p {
             font-size: 15px;
             line-height: 1.6;
-            color: rgba(251, 249, 245, 0.82);
+            color: rgba(255, 255, 255, 0.85);
             margin: 0 0 28px 0;
             max-width: 460px;
         }
@@ -166,13 +166,16 @@
             display: flex;
             gap: 8px;
             flex-wrap: wrap;
+            position: relative;
+            z-index: 3;
         }
 
         .hero-tags span {
             font-family: 'JetBrains Mono', monospace;
             font-size: 11px;
-            border: 1px solid rgba(251, 249, 245, 0.28);
-            color: rgba(251, 249, 245, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            background: rgba(61, 0, 0, 0.18);
+            color: #FFFFFF;
             padding: 6px 10px;
             border-radius: 100px;
         }
@@ -191,6 +194,7 @@
             font-weight: 600;
             margin-top: -108px;
             line-height: 1;
+            color: #FFFFFF;
         }
 
         .gauge-num sup {
@@ -204,7 +208,7 @@
             font-size: 11px;
             letter-spacing: .08em;
             text-transform: uppercase;
-            color: rgba(251, 249, 245, 0.7);
+            color: rgba(255, 255, 255, 0.75);
             margin-top: 6px;
         }
 
@@ -212,7 +216,7 @@
             font-family: 'JetBrains Mono', monospace;
             font-size: 12px;
             margin-top: 10px;
-            color: var(--gold);
+            color: #FFFFFF;
         }
 
         .horizon-line {
@@ -222,7 +226,7 @@
             bottom: 0;
             height: 120px;
             background:
-                radial-gradient(closest-side, rgba(240, 180, 41, 0.55), rgba(240, 180, 41, 0) 70%);
+                radial-gradient(closest-side, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0) 70%);
             transform: translateY(40%);
             z-index: 1;
             pointer-events: none;
@@ -388,7 +392,7 @@
         .fac-bar-bg {
             height: 8px;
             border-radius: 100px;
-            background: rgba(28, 24, 60, 0.08);
+            background: rgba(90, 10, 10, 0.08);
             overflow: hidden;
             display: flex;
         }
@@ -449,12 +453,12 @@
         }
 
         .pill.up {
-            background: rgba(62, 143, 110, 0.12);
+            background: rgba(30, 122, 70, 0.12);
             color: var(--ok);
         }
 
         .pill.down {
-            background: rgba(196, 72, 60, 0.12);
+            background: rgba(163, 18, 18, 0.12);
             color: var(--bad);
         }
 
@@ -490,7 +494,7 @@
         .funnel-bar-bg {
             height: 26px;
             border-radius: 6px;
-            background: rgba(28, 24, 60, 0.06);
+            background: rgba(90, 10, 10, 0.06);
             overflow: hidden;
         }
 
@@ -508,7 +512,7 @@
 
         /* summary */
         .summary-card {
-            background: linear-gradient(135deg, var(--night) 0%, var(--dusk) 55%, var(--horizon) 100%);
+            background: linear-gradient(135deg, var(--night) 0%, var(--dusk) 50%, var(--horizon) 100%);
             border-radius: var(--radius);
             padding: 36px;
             color: var(--paper);
@@ -523,7 +527,7 @@
             font-size: 11.5px;
             letter-spacing: .1em;
             text-transform: uppercase;
-            color: var(--gold);
+            color: #FFFFFF;
             margin-bottom: 10px;
         }
 
@@ -543,14 +547,14 @@
         .summary-delta {
             font-family: 'JetBrains Mono', monospace;
             font-size: 13px;
-            color: var(--gold);
+            color: #FFFFFF;
             margin-top: 10px;
         }
 
         .summary-text {
             font-size: 14px;
             line-height: 1.65;
-            color: rgba(251, 249, 245, 0.85);
+            color: rgba(255, 255, 255, 0.85);
             max-width: 420px;
             margin-top: 18px;
         }
@@ -572,19 +576,19 @@
         .summary-row .lbl {
             font-family: 'JetBrains Mono', monospace;
             font-size: 11.5px;
-            color: rgba(251, 249, 245, 0.75);
+            color: rgba(255, 255, 255, 0.8);
         }
 
         .summary-bar-bg {
             height: 8px;
             border-radius: 100px;
-            background: rgba(251, 249, 245, 0.16);
+            background: rgba(255, 255, 255, 0.2);
             overflow: hidden;
         }
 
         .summary-bar {
             height: 100%;
-            background: var(--gold);
+            background: #FFFFFF;
             border-radius: 100px;
         }
 
@@ -647,7 +651,7 @@
         <div class="hero-top">
             <div class="brand">
                 <span class="mark"></span>
-                <h1 class="display">ALBA</h1>
+                <h1 class="display">100 % UMSA</h1>
                 <span>Dirección de Comunicación Digital · UMSA</span>
             </div>
             <div class="hero-meta">
@@ -660,10 +664,11 @@
         <div class="hero-body">
             <div class="hero-claim">
                 <p class="eyebrow">Índice de aprobación consolidado</p>
-                <h2 class="display">Amanece el índice, no el resultado.</h2>
+                <h2 class="display">Los datos muestran el camino;nuestro trabajo define el resultado</h2>
                 <p>Promedio ponderado de sentimiento positivo sobre el total de interacciones analizadas en canales
                     propios y campañas pagadas. No sustituye una encuesta con muestra representativa del padrón
                     docente-estudiantil.</p>
+                <p>Colaboracion Ciencias Puras-CARRERA DE INFORMATICA</p>
                 <div class="hero-tags">
                     <span id="tagN">cargando…</span>
                     <span id="tagPlat">4 plataformas</span>
@@ -788,9 +793,8 @@
     </main>
 
     <footer>
-        <span>Equipo Informática · ALBA UMSA</span>
-        <span>Compartir con Audiovisual y Análisis Político solo como referencia visual — reemplazar por datos reales
-            antes de publicar</span>
+        <span>Equipo Informática · create by EDGAR CUIZA </span>
+        <span>COPYRHIGT</span>
     </footer>
 
     <script>
@@ -799,8 +803,8 @@
            ========================================================= */
         const COLORS = {
             facebook: '#3B5FA0', instagram: '#C0447D', tiktok: '#1D1B2E', whatsapp: '#3E8F6E',
-            night: '#161A33', dusk: '#3B3768', horizon: '#7C5CA6', dawn: '#E8794A',
-            gold: '#F0B429', ok: '#3E8F6E', bad: '#C4483C', muted: '#6B6785'
+            night: '#3D0000', dusk: '#6B0A0A', horizon: '#A31212', dawn: '#D62828',
+            gold: '#FFFFFF', ok: '#1E7A46', bad: '#A31212', muted: '#8C6B6B'
         };
 
         function rand(min, max) { return Math.random() * (max - min) + min; }
@@ -942,7 +946,7 @@
                 const indiceGeneral = 66;
                 new Chart(document.getElementById('gaugeChart'), {
                     type: 'doughnut',
-                    data: { datasets: [{ data: [indiceGeneral, 100 - indiceGeneral], backgroundColor: [COLORS.gold, 'rgba(251,249,245,0.18)'], borderWidth: 0, circumference: 180, rotation: 270, cutout: '78%' }] },
+                    data: { datasets: [{ data: [indiceGeneral, 100 - indiceGeneral], backgroundColor: ['#FFFFFF', 'rgba(255,255,255,0.18)'], borderWidth: 0, circumference: 180, rotation: 270, cutout: '78%' }] },
                     options: { responsive: false, plugins: { legend: { display: false }, tooltip: { enabled: false } } }
                 });
                 document.getElementById('gaugeNum').innerHTML = indiceGeneral + '<sup>/100</sup>';
@@ -970,7 +974,7 @@
                         plugins: { legend: { position: 'bottom', labels: { boxWidth: 8, boxHeight: 8, usePointStyle: true, font: { family: 'Inter', size: 11 } } } },
                         scales: {
                             x: { ticks: { maxTicksLimit: 7, font: { family: 'JetBrains Mono', size: 10 } }, grid: { display: false } },
-                            y: { min: 0, max: 100, ticks: { font: { family: 'JetBrains Mono', size: 10 }, callback: v => v + '%' }, grid: { color: 'rgba(28,24,60,0.06)' } }
+                            y: { min: 0, max: 100, ticks: { font: { family: 'JetBrains Mono', size: 10 }, callback: v => v + '%' }, grid: { color: 'rgba(90,10,10,0.06)' } }
                         }
                     }
                 });
@@ -981,7 +985,7 @@
                     type: 'doughnut',
                     data: {
                         labels: ['Facebook', 'Instagram', 'TikTok', 'WhatsApp (reacciones)'],
-                        datasets: [{ data: [3214, 5802, 9447, 1120], backgroundColor: [COLORS.facebook, COLORS.instagram, COLORS.tiktok, COLORS.whatsapp], borderWidth: 2, borderColor: '#FBF9F5' }]
+                        datasets: [{ data: [3214, 5802, 9447, 1120], backgroundColor: [COLORS.facebook, COLORS.instagram, COLORS.tiktok, COLORS.whatsapp], borderWidth: 2, borderColor: '#FFFCFB' }]
                     },
                     options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { boxWidth: 8, boxHeight: 8, usePointStyle: true, font: { family: 'Inter', size: 11 } } } } }
                 });
@@ -996,7 +1000,7 @@
                     },
                     options: {
                         responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
-                        scales: { x: { grid: { display: false }, ticks: { font: { family: 'Inter', size: 10.5 } } }, y: { ticks: { font: { family: 'JetBrains Mono', size: 10 } }, grid: { color: 'rgba(28,24,60,0.06)' } } }
+                        scales: { x: { grid: { display: false }, ticks: { font: { family: 'Inter', size: 10.5 } } }, y: { ticks: { font: { family: 'JetBrains Mono', size: 10 } }, grid: { color: 'rgba(90,10,10,0.06)' } } }
                     }
                 });
             } catch (e) { console.error('reachChart:', e); chartFallback('reachChart', 'No se pudo dibujar el alcance'); }
@@ -1006,7 +1010,7 @@
                     type: 'doughnut',
                     data: {
                         labels: ['Conversaciones usadas', 'Disponible en tier actual'],
-                        datasets: [{ data: [640, 1000 - 640], backgroundColor: [COLORS.dawn, 'rgba(28,24,60,0.08)'], borderWidth: 0, cutout: '72%' }]
+                        datasets: [{ data: [640, 1000 - 640], backgroundColor: [COLORS.dawn, 'rgba(90,10,10,0.08)'], borderWidth: 0, cutout: '72%' }]
                     },
                     options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { boxWidth: 8, boxHeight: 8, usePointStyle: true, font: { family: 'Inter', size: 11 } } } } }
                 });
