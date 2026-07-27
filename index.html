@@ -328,6 +328,22 @@
             color: var(--bad);
         }
 
+        /* reach / engagement note */
+        .reach-note {
+            font-size: 12.5px;
+            line-height: 1.55;
+            color: var(--muted);
+            background: var(--mist);
+            border: 1px dashed var(--line);
+            border-radius: var(--radius);
+            padding: 12px 16px;
+            margin-bottom: 16px;
+        }
+
+        .reach-note b {
+            color: var(--ink);
+        }
+
         /* cards / grid */
         .grid-2 {
             display: grid;
@@ -698,6 +714,21 @@
 
         <section>
             <div class="section-head">
+                <h3>Alcance TOTAL</h3>
+                <span class="hint">Me gusta y compartidos · no forma parte del índice de aprobación</span>
+            </div>
+            <div class="reach-note">
+                ⚠ Estas cifras miden <b>alcance</b> (cuánta gente reaccionó), no <b>sentimiento</b>. El índice de
+                aprobación se calcula solo sobre comentarios analizados por texto, porque un "me gusta" no expresa
+                una opinión clasificable como positiva o negativa. <b>WhatsApp aparece solo aquí</b>: al ser un canal
+                de opt-in sin comentarios públicos, no tiene sentimiento clasificable y por eso queda fuera del
+                índice de aprobación.
+            </div>
+            <div class="kpi-row" id="reachRow"></div>
+        </section>
+
+        <section>
+            <div class="section-head">
                 <h3>Evolución del índice</h3>
                 <span class="hint">% de comentarios clasificados como positivos (1) sobre el total</span>
             </div>
@@ -766,18 +797,15 @@
                     <p class="card-note">Mensaje pre-armado enviado por la propia persona = opt-in válido</p>
                     <div class="funnel" id="funnelBox"></div>
                 </div>
-                <div class="card">
-                    <h4>Estado del número Business</h4>
-                    <p class="card-note">Nivel de envío habilitado por Meta</p>
-                    <div class="chart-box short"><canvas id="tierChart"></canvas></div>
-                </div>
+
             </div>
         </section>
 
         <section id="resumenFinal">
             <div class="section-head">
                 <h3>Resumen — índice de aprobación total</h3>
-                <span class="hint">Consolidado de las cuatro plataformas, ponderado por volumen de interacciones</span>
+                <span class="hint">Consolidado de Facebook, Instagram y TikTok, ponderado por volumen de
+                    interacciones</span>
             </div>
             <div class="summary-card">
                 <div class="summary-left">
@@ -844,6 +872,31 @@
         const totalComentarios = 3214 + 5802 + 9447;
         document.getElementById('tagN').textContent = totalComentarios.toLocaleString('es-BO') + ' comentarios analizados';
 
+        /* Alcance / engagement — NUNCA se usa para calcular el índice de
+           aprobación. Solo mide cuánta gente reaccionó (likes, compartidos),
+           no qué opina. Se muestra en una fila aparte, con su propio aviso.
+           WhatsApp vive únicamente aquí: no tiene comentarios públicos que
+           clasificar como positivos/negativos, por eso no entra al índice. */
+        const reachData = [
+            { plat: 'Facebook', color: COLORS.facebook, likes: 12480, shares: 1860 },
+            { plat: 'Instagram', color: COLORS.instagram, likes: 34210, shares: 4120 },
+            { plat: 'TikTok', color: COLORS.tiktok, likes: 58930, shares: 9760 },
+            { plat: 'WhatsApp', color: COLORS.whatsapp, likes: null, shares: 640 }, // WhatsApp no tiene "me gusta"; se usa reenvíos
+        ];
+        const reachRow = document.getElementById('reachRow');
+        reachData.forEach(r => {
+            const el = document.createElement('div');
+            el.className = 'kpi';
+            const likesLine = r.likes !== null ? r.likes.toLocaleString('es-BO') : '—';
+            const sharesLabel = r.plat === 'WhatsApp' ? 'reenvíos' : 'compartidos';
+            el.innerHTML = `
+    <div class="plat"><span class="dot" style="background:${r.color}"></span>${r.plat}</div>
+    <div class="value">${likesLine}<span class="unit">me gusta</span></div>
+    <div class="sub">${r.shares.toLocaleString('es-BO')} ${sharesLabel}</div>
+  `;
+            reachRow.appendChild(el);
+        });
+
         const facultades = [
             { n: 'Derecho', pos: 69, neg: 31 }, { n: 'Ingeniería', pos: 54, neg: 46 }, { n: 'Medicina', pos: 61, neg: 39 },
             { n: 'Economía', pos: 72, neg: 28 }, { n: 'Cs. Sociales', pos: 58, neg: 42 }, { n: 'Arquitectura', pos: 64, neg: 36 },
@@ -896,11 +949,16 @@
             funnelBox.appendChild(row);
         });
 
+        /* Índice de aprobación consolidado — SOLO plataformas con comentarios
+           de texto clasificables (positivo/negativo). WhatsApp queda fuera
+           a propósito: es un canal de opt-in sin comentarios públicos, así
+           que no existe una fuente real de "sentimiento" para ese 70% que
+           tenía antes. Su dato real (opt-ins, reenvíos) vive en Alcance y
+           en el embudo de WhatsApp más arriba. */
         const resumenPlataformas = [
             { nombre: 'Facebook', color: COLORS.facebook, indice: 64, n: 3214 },
             { nombre: 'Instagram', color: COLORS.instagram, indice: 71, n: 5802 },
             { nombre: 'TikTok', color: COLORS.tiktok, indice: 58, n: 9447 },
-            { nombre: 'WhatsApp', color: COLORS.whatsapp, indice: 70, n: 1120 },
         ];
         const nTotal = resumenPlataformas.reduce((acc, p) => acc + p.n, 0);
         const indicePonderado = resumenPlataformas.reduce((acc, p) => acc + (p.indice * p.n), 0) / nTotal;
@@ -909,8 +967,9 @@
         document.getElementById('summaryDelta').textContent = '▲ +3.8 pts vs. medición anterior · n = ' + nTotal.toLocaleString('es-BO');
         document.getElementById('summaryText').textContent =
             'El índice ponderado combina el sentimiento positivo de ' + nTotal.toLocaleString('es-BO') +
-            ' interacciones analizadas en las cuatro plataformas, dando más peso a los canales con mayor volumen. ' +
-            'Instagram y WhatsApp muestran el sentimiento más favorable; TikTok es el canal con mayor volumen pero menor índice.';
+            ' interacciones analizadas en Facebook, Instagram y TikTok, dando más peso a los canales con mayor volumen. ' +
+            'Instagram muestra el sentimiento más favorable; TikTok es el canal con mayor volumen pero menor índice. ' +
+            'WhatsApp no se incluye en el índice: es un canal de opt-in sin comentarios públicos que clasificar; su desempeño se mide en Alcance y en el embudo de suscripción.';
         const summaryBreakdown = document.getElementById('summaryBreakdown');
         resumenPlataformas.forEach(p => {
             const row = document.createElement('div');
