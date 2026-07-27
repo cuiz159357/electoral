@@ -1,14 +1,431 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+
+    <title>Centro de Inteligencia Digital - UMSA</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body {
+            background: #0f172a;
+            color: white;
+            font-family: Arial;
+        }
+
+        .sidebar {
+            width: 240px;
+            height: 100vh;
+            background: #111827;
+            position: fixed;
+            left: 0;
+            top: 0;
+            padding: 20px;
+        }
+
+        .sidebar h3 {
+            color: #38bdf8;
+            margin-bottom: 40px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+
+        .sidebar a:hover {
+            background: #1e293b;
+        }
+
+        .content {
+            margin-left: 260px;
+            padding: 30px;
+        }
+
+        .card {
+            background: #1e293b;
+            border: none;
+            border-radius: 15px;
+            color: white;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, .4);
+        }
+
+        .kpi {
+            font-size: 34px;
+            font-weight: bold;
+        }
+
+        canvas {
+            background: #fff;
+            border-radius: 10px;
+            padding: 15px;
+        }
+
+        table {
+            color: white;
+        }
+
+        .badge {
+            font-size: 14px;
+        }
+
+        .social {
+            font-size: 22px;
+        }
+    </style>
+
 </head>
 
 <body>
-    <h1>hola mundo</h1>
+
+    <div class="sidebar">
+
+        <h3>UMSA Analytics</h3>
+
+        <a href="#"><i class="fa fa-chart-line"></i> Dashboard</a>
+
+        <a href="#"><i class="fa fa-users"></i> Facultades</a>
+
+        <a href="#"><i class="fa fa-graduation-cap"></i> Carreras</a>
+
+        <a href="#"><i class="fa fa-comments"></i> Redes Sociales</a>
+
+        <a href="#"><i class="fa fa-chart-pie"></i> Estadísticas</a>
+
+        <a href="#"><i class="fa fa-brain"></i> IA</a>
+
+        <a href="#"><i class="fa fa-gear"></i> Configuración</a>
+
+    </div>
+
+    <div class="content">
+
+        <h2>Centro de Inteligencia Digital</h2>
+
+        <p>Elección Rectorado UMSA (SIMULACIÓN)</p>
+
+        <div class="row">
+
+            <div class="col-md-3">
+
+                <div class="card p-3">
+
+                    <i class="fab fa-facebook social text-primary"></i>
+
+                    <h5>Alcance</h5>
+
+                    <div class="kpi">154,322</div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-3">
+
+                <div class="card p-3">
+
+                    <i class="fab fa-instagram social text-danger"></i>
+
+                    <h5>Interacciones</h5>
+
+                    <div class="kpi">18,542</div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-3">
+
+                <div class="card p-3">
+
+                    <i class="fab fa-tiktok social"></i>
+
+                    <h5>Engagement</h5>
+
+                    <div class="kpi">14.8%</div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-3">
+
+                <div class="card p-3">
+
+                    <i class="fab fa-whatsapp social text-success"></i>
+
+                    <h5>Sentimiento</h5>
+
+                    <div class="kpi">82%</div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <br>
+
+        <div class="row">
+
+            <div class="col-md-8">
+
+                <div class="card p-3">
+
+                    <h4>Crecimiento semanal</h4>
+
+                    <canvas id="linea"></canvas>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="card p-3">
+
+                    <h4>Distribución por Facultad</h4>
+
+                    <canvas id="pie"></canvas>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <br>
+
+        <div class="row">
+
+            <div class="col-md-6">
+
+                <div class="card p-3">
+
+                    <h4>Interacciones por Carrera</h4>
+
+                    <canvas id="barra"></canvas>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <div class="card p-3">
+
+                    <h4>Sentimiento</h4>
+
+                    <canvas id="dona"></canvas>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <br>
+
+        <div class="card p-3">
+
+            <h4>Top Carreras</h4>
+
+            <table class="table table-dark table-hover">
+
+                <thead>
+
+                    <tr>
+
+                        <th>#</th>
+
+                        <th>Carrera</th>
+
+                        <th>Interacciones</th>
+
+                        <th>Engagement</th>
+
+                        <th>Estado</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr>
+
+                        <td>1</td>
+
+                        <td>Ingeniería</td>
+
+                        <td>5,421</td>
+
+                        <td>18%</td>
+
+                        <td><span class="badge bg-success">Alta</span></td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>2</td>
+
+                        <td>Economía</td>
+
+                        <td>4,352</td>
+
+                        <td>15%</td>
+
+                        <td><span class="badge bg-success">Alta</span></td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>3</td>
+
+                        <td>Derecho</td>
+
+                        <td>3,921</td>
+
+                        <td>13%</td>
+
+                        <td><span class="badge bg-warning">Media</span></td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>4</td>
+
+                        <td>Medicina</td>
+
+                        <td>2,951</td>
+
+                        <td>11%</td>
+
+                        <td><span class="badge bg-warning">Media</span></td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>5</td>
+
+                        <td>Arquitectura</td>
+
+                        <td>2,100</td>
+
+                        <td>8%</td>
+
+                        <td><span class="badge bg-danger">Baja</span></td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        new Chart(document.getElementById("linea"), {
+
+            type: "line",
+
+            data: {
+
+                labels: ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"],
+
+                datasets: [{
+
+                    label: "Interacciones",
+
+                    data: [2200, 3400, 4100, 5200, 6300, 7100, 8500],
+
+                    borderWidth: 3,
+
+                    fill: false
+
+                }]
+
+            }
+
+        });
+
+        new Chart(document.getElementById("barra"), {
+
+            type: "bar",
+
+            data: {
+
+                labels: ["Ing.", "Eco.", "Der.", "Med.", "Arq."],
+
+                datasets: [{
+
+                    label: "Interacciones",
+
+                    data: [5400, 4300, 3800, 2900, 2100]
+
+                }]
+
+            }
+
+        });
+
+        new Chart(document.getElementById("pie"), {
+
+            type: "pie",
+
+            data: {
+
+                labels: ["Ingeniería", "Economía", "Derecho", "Medicina", "Arquitectura"],
+
+                datasets: [{
+
+                    data: [30, 25, 18, 17, 10]
+
+                }]
+
+            }
+
+        });
+
+        new Chart(document.getElementById("dona"), {
+
+            type: "doughnut",
+
+            data: {
+
+                labels: ["Positivo", "Neutral", "Negativo"],
+
+                datasets: [{
+
+                    data: [82, 11, 7]
+
+                }]
+
+            }
+
+        });
+
+    </script>
+
 </body>
 
 </html>
