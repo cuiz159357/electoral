@@ -9,7 +9,7 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
         rel="stylesheet">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
+    <script src="./chart.umd.min.js"></script>
     <style>
         :root {
             --night: #161A33;
@@ -51,6 +51,7 @@
             font-family: 'JetBrains Mono', monospace;
         }
 
+        /* ---------- simulation banner ---------- */
         .sim-banner {
             background: var(--ink);
             color: var(--gold);
@@ -66,6 +67,7 @@
             color: var(--paper);
         }
 
+        /* ---------- hero: horizon ---------- */
         .hero {
             position: relative;
             overflow: hidden;
@@ -175,6 +177,7 @@
             border-radius: 100px;
         }
 
+        /* gauge */
         .gauge-wrap {
             display: flex;
             flex-direction: column;
@@ -225,6 +228,7 @@
             pointer-events: none;
         }
 
+        /* ---------- layout ---------- */
         main {
             max-width: 1280px;
             margin: 0 auto;
@@ -257,6 +261,7 @@
             color: var(--muted);
         }
 
+        /* KPI row */
         .kpi-row {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -319,6 +324,7 @@
             color: var(--bad);
         }
 
+        /* cards / grid */
         .grid-2 {
             display: grid;
             grid-template-columns: 1.4fr 1fr;
@@ -359,6 +365,7 @@
             height: 190px;
         }
 
+        /* faculty bars */
         .fac-row {
             display: grid;
             grid-template-columns: 150px 1fr 46px;
@@ -403,6 +410,7 @@
             color: var(--muted);
         }
 
+        /* table */
         table {
             width: 100%;
             border-collapse: collapse;
@@ -460,6 +468,7 @@
             font-size: 11.5px;
         }
 
+        /* funnel */
         .funnel {
             display: flex;
             flex-direction: column;
@@ -495,6 +504,95 @@
             font-family: 'JetBrains Mono', monospace;
             font-size: 12.5px;
             text-align: right;
+        }
+
+        /* summary */
+        .summary-card {
+            background: linear-gradient(135deg, var(--night) 0%, var(--dusk) 55%, var(--horizon) 100%);
+            border-radius: var(--radius);
+            padding: 36px;
+            color: var(--paper);
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .summary-eyebrow {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11.5px;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+
+        .summary-num {
+            font-family: 'Fraunces', serif;
+            font-size: 76px;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .summary-num span {
+            font-size: 26px;
+            font-weight: 500;
+            opacity: .7;
+        }
+
+        .summary-delta {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            color: var(--gold);
+            margin-top: 10px;
+        }
+
+        .summary-text {
+            font-size: 14px;
+            line-height: 1.65;
+            color: rgba(251, 249, 245, 0.85);
+            max-width: 420px;
+            margin-top: 18px;
+        }
+
+        .summary-right {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .summary-row {
+            display: grid;
+            grid-template-columns: 110px 1fr 52px;
+            align-items: center;
+            gap: 12px;
+            font-size: 13px;
+        }
+
+        .summary-row .lbl {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11.5px;
+            color: rgba(251, 249, 245, 0.75);
+        }
+
+        .summary-bar-bg {
+            height: 8px;
+            border-radius: 100px;
+            background: rgba(251, 249, 245, 0.16);
+            overflow: hidden;
+        }
+
+        .summary-bar {
+            height: 100%;
+            background: var(--gold);
+            border-radius: 100px;
+        }
+
+        .summary-row .v {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12.5px;
+            text-align: right;
+            color: var(--paper);
         }
 
         footer {
@@ -671,6 +769,22 @@
             </div>
         </section>
 
+        <section id="resumenFinal">
+            <div class="section-head">
+                <h3>Resumen — índice de aprobación total</h3>
+                <span class="hint">Consolidado de las cuatro plataformas, ponderado por volumen de interacciones</span>
+            </div>
+            <div class="summary-card">
+                <div class="summary-left">
+                    <div class="summary-eyebrow">Índice consolidado</div>
+                    <div class="summary-num" id="summaryNum">—<span>/100</span></div>
+                    <div class="summary-delta" id="summaryDelta">—</div>
+                    <p class="summary-text" id="summaryText">Cargando resumen…</p>
+                </div>
+                <div class="summary-right" id="summaryBreakdown"></div>
+            </div>
+        </section>
+
     </main>
 
     <footer>
@@ -680,25 +794,18 @@
     </footer>
 
     <script>
+        /* =========================================================
+           DATOS SIMULADOS — reemplazar por respuesta real de las APIs
+           ========================================================= */
         const COLORS = {
-            facebook: '#3B5FA0',
-            instagram: '#C0447D',
-            tiktok: '#1D1B2E',
-            whatsapp: '#3E8F6E',
-            night: '#161A33',
-            dusk: '#3B3768',
-            horizon: '#7C5CA6',
-            dawn: '#E8794A',
-            gold: '#F0B429',
-            ok: '#3E8F6E',
-            bad: '#C4483C',
-            muted: '#6B6785'
+            facebook: '#3B5FA0', instagram: '#C0447D', tiktok: '#1D1B2E', whatsapp: '#3E8F6E',
+            night: '#161A33', dusk: '#3B3768', horizon: '#7C5CA6', dawn: '#E8794A',
+            gold: '#F0B429', ok: '#3E8F6E', bad: '#C4483C', muted: '#6B6785'
         };
 
         function rand(min, max) { return Math.random() * (max - min) + min; }
         function seededTrend(days, start, drift, noise) {
-            const out = [];
-            let v = start;
+            const out = []; let v = start;
             for (let i = 0; i < days; i++) {
                 v += drift + rand(-noise, noise);
                 v = Math.max(20, Math.min(85, v));
@@ -707,13 +814,17 @@
             return out;
         }
 
+        /* =========================================================
+           PARTE 1 — todo lo que NO depende de Chart.js.
+           Esto se ve siempre, incluso si el CDN del gráfico falla.
+           ========================================================= */
+
         const kpiData = [
             { plat: 'Facebook', color: COLORS.facebook, value: 64, unit: '%', n: '3,214 comentarios', delta: '+3.1 pts', neg: false },
             { plat: 'Instagram', color: COLORS.instagram, value: 71, unit: '%', n: '5,802 comentarios', delta: '+6.4 pts', neg: false },
             { plat: 'TikTok', color: COLORS.tiktok, value: 58, unit: '%', n: '9,447 comentarios', delta: '-2.0 pts', neg: true },
             { plat: 'WhatsApp', color: COLORS.whatsapp, value: 812, unit: 'opt-ins', n: 'de 1,340 QR escaneados', delta: '+94 esta semana', neg: false },
         ];
-
         const kpiRow = document.getElementById('kpiRow');
         kpiData.forEach(k => {
             const el = document.createElement('div');
@@ -729,85 +840,9 @@
         const totalComentarios = 3214 + 5802 + 9447;
         document.getElementById('tagN').textContent = totalComentarios.toLocaleString('es-BO') + ' comentarios analizados';
 
-        const indiceGeneral = 66;
-        new Chart(document.getElementById('gaugeChart'), {
-            type: 'doughnut',
-            data: {
-                datasets: [{
-                    data: [indiceGeneral, 100 - indiceGeneral],
-                    backgroundColor: [COLORS.gold, 'rgba(251,249,245,0.18)'],
-                    borderWidth: 0,
-                    circumference: 180,
-                    rotation: 270,
-                    cutout: '78%'
-                }]
-            },
-            options: {
-                responsive: false,
-                plugins: { legend: { display: false }, tooltip: { enabled: false } }
-            }
-        });
-        document.getElementById('gaugeNum').innerHTML = indiceGeneral + '<sup>/100</sup>';
-        document.getElementById('gaugeDelta').textContent = '▲ +4.2 pts vs. semana anterior';
-
-        const days = 28;
-        const labels = Array.from({ length: days }, (_, i) => {
-            const d = new Date(2026, 5, 29 + i);
-            return d.toLocaleDateString('es-BO', { day: '2-digit', month: '2-digit' });
-        });
-        const seriesFB = seededTrend(days, 55, 0.35, 3);
-        const seriesIG = seededTrend(days, 60, 0.45, 3.5);
-        const seriesTK = seededTrend(days, 50, 0.10, 4.5);
-        const seriesWA = seededTrend(days, 62, 0.30, 3);
-
-        new Chart(document.getElementById('lineChart'), {
-            type: 'line',
-            data: {
-                labels,
-                datasets: [
-                    { label: 'Facebook', data: seriesFB, borderColor: COLORS.facebook, backgroundColor: 'transparent', tension: 0.35, pointRadius: 0, borderWidth: 2 },
-                    { label: 'Instagram', data: seriesIG, borderColor: COLORS.instagram, backgroundColor: 'transparent', tension: 0.35, pointRadius: 0, borderWidth: 2 },
-                    { label: 'TikTok', data: seriesTK, borderColor: COLORS.tiktok, backgroundColor: 'transparent', tension: 0.35, pointRadius: 0, borderWidth: 2 },
-                    { label: 'WhatsApp', data: seriesWA, borderColor: COLORS.whatsapp, backgroundColor: 'transparent', tension: 0.35, pointRadius: 0, borderWidth: 2 },
-                ]
-            },
-            options: {
-                responsive: true, maintainAspectRatio: false,
-                interaction: { mode: 'index', intersect: false },
-                plugins: {
-                    legend: { position: 'bottom', labels: { boxWidth: 8, boxHeight: 8, usePointStyle: true, font: { family: 'Inter', size: 11 } } },
-                },
-                scales: {
-                    x: { ticks: { maxTicksLimit: 7, font: { family: 'JetBrains Mono', size: 10 } }, grid: { display: false } },
-                    y: { min: 0, max: 100, ticks: { font: { family: 'JetBrains Mono', size: 10 }, callback: v => v + '%' }, grid: { color: 'rgba(28,24,60,0.06)' } }
-                }
-            }
-        });
-
-        new Chart(document.getElementById('donutChart'), {
-            type: 'doughnut',
-            data: {
-                labels: ['Facebook', 'Instagram', 'TikTok', 'WhatsApp (reacciones)'],
-                datasets: [{
-                    data: [3214, 5802, 9447, 1120],
-                    backgroundColor: [COLORS.facebook, COLORS.instagram, COLORS.tiktok, COLORS.whatsapp],
-                    borderWidth: 2,
-                    borderColor: '#FBF9F5'
-                }]
-            },
-            options: {
-                responsive: true, maintainAspectRatio: false,
-                plugins: { legend: { position: 'bottom', labels: { boxWidth: 8, boxHeight: 8, usePointStyle: true, font: { family: 'Inter', size: 11 } } } }
-            }
-        });
-
         const facultades = [
-            { n: 'Derecho', pos: 69, neg: 31 },
-            { n: 'Ingeniería', pos: 54, neg: 46 },
-            { n: 'Medicina', pos: 61, neg: 39 },
-            { n: 'Economía', pos: 72, neg: 28 },
-            { n: 'Cs. Sociales', pos: 58, neg: 42 },
-            { n: 'Arquitectura', pos: 64, neg: 36 },
+            { n: 'Derecho', pos: 69, neg: 31 }, { n: 'Ingeniería', pos: 54, neg: 46 }, { n: 'Medicina', pos: 61, neg: 39 },
+            { n: 'Economía', pos: 72, neg: 28 }, { n: 'Cs. Sociales', pos: 58, neg: 42 }, { n: 'Arquitectura', pos: 64, neg: 36 },
         ];
         const facBox = document.getElementById('facultyBars');
         facultades.forEach(f => {
@@ -815,34 +850,10 @@
             row.className = 'fac-row';
             row.innerHTML = `
     <div class="fac-name">${f.n}</div>
-    <div class="fac-bar-bg">
-      <div class="fac-bar-pos" style="width:${f.pos}%"></div>
-      <div class="fac-bar-neg" style="width:${f.neg}%"></div>
-    </div>
+    <div class="fac-bar-bg"><div class="fac-bar-pos" style="width:${f.pos}%"></div><div class="fac-bar-neg" style="width:${f.neg}%"></div></div>
     <div class="fac-val">${f.pos}%</div>
   `;
             facBox.appendChild(row);
-        });
-
-        new Chart(document.getElementById('reachChart'), {
-            type: 'bar',
-            data: {
-                labels: ['Biblioteca 24h', 'Plan de becas', 'Wifi campus', 'Movilidad estudiantil'],
-                datasets: [{
-                    data: [18400, 26100, 12750, 9600],
-                    backgroundColor: COLORS.horizon,
-                    borderRadius: 6,
-                    maxBarThickness: 34
-                }]
-            },
-            options: {
-                responsive: true, maintainAspectRatio: false,
-                plugins: { legend: { display: false } },
-                scales: {
-                    x: { grid: { display: false }, ticks: { font: { family: 'Inter', size: 10.5 } } },
-                    y: { ticks: { font: { family: 'JetBrains Mono', size: 10 } }, grid: { color: 'rgba(28,24,60,0.06)' } }
-                }
-            }
         });
 
         const propuestas = [
@@ -856,8 +867,7 @@
         propuestas.forEach(p => {
             const tr = document.createElement('tr');
             tr.innerHTML = `
-    <td>${p.tema}</td>
-    <td>${p.plat}</td>
+    <td>${p.tema}</td><td>${p.plat}</td>
     <td class="n-count">${p.n.toLocaleString('es-BO')}</td>
     <td class="mini-index" style="color:${p.idx >= 60 ? COLORS.ok : COLORS.bad}">${p.idx}%</td>
     <td><span class="pill ${p.up ? 'up' : 'down'}">${p.up ? '▲ subiendo' : '▼ bajando'}</span></td>
@@ -866,10 +876,8 @@
         });
 
         const funnel = [
-            { lbl: 'QR escaneados', val: 1340, max: 1340 },
-            { lbl: 'Chat abierto', val: 1105, max: 1340 },
-            { lbl: 'Mensaje enviado (opt-in)', val: 812, max: 1340 },
-            { lbl: 'Activos 7 días', val: 640, max: 1340 },
+            { lbl: 'QR escaneados', val: 1340, max: 1340 }, { lbl: 'Chat abierto', val: 1105, max: 1340 },
+            { lbl: 'Mensaje enviado (opt-in)', val: 812, max: 1340 }, { lbl: 'Activos 7 días', val: 640, max: 1340 },
         ];
         const funnelBox = document.getElementById('funnelBox');
         funnel.forEach(f => {
@@ -884,22 +892,127 @@
             funnelBox.appendChild(row);
         });
 
-        new Chart(document.getElementById('tierChart'), {
-            type: 'doughnut',
-            data: {
-                labels: ['Conversaciones usadas', 'Disponible en tier actual'],
-                datasets: [{
-                    data: [640, 1000 - 640],
-                    backgroundColor: [COLORS.dawn, 'rgba(28,24,60,0.08)'],
-                    borderWidth: 0,
-                    cutout: '72%'
-                }]
-            },
-            options: {
-                responsive: true, maintainAspectRatio: false,
-                plugins: { legend: { position: 'bottom', labels: { boxWidth: 8, boxHeight: 8, usePointStyle: true, font: { family: 'Inter', size: 11 } } } }
-            }
+        const resumenPlataformas = [
+            { nombre: 'Facebook', color: COLORS.facebook, indice: 64, n: 3214 },
+            { nombre: 'Instagram', color: COLORS.instagram, indice: 71, n: 5802 },
+            { nombre: 'TikTok', color: COLORS.tiktok, indice: 58, n: 9447 },
+            { nombre: 'WhatsApp', color: COLORS.whatsapp, indice: 70, n: 1120 },
+        ];
+        const nTotal = resumenPlataformas.reduce((acc, p) => acc + p.n, 0);
+        const indicePonderado = resumenPlataformas.reduce((acc, p) => acc + (p.indice * p.n), 0) / nTotal;
+        const indiceRedondeado = Math.round(indicePonderado * 10) / 10;
+        document.getElementById('summaryNum').innerHTML = indiceRedondeado + '<span>/100</span>';
+        document.getElementById('summaryDelta').textContent = '▲ +3.8 pts vs. medición anterior · n = ' + nTotal.toLocaleString('es-BO');
+        document.getElementById('summaryText').textContent =
+            'El índice ponderado combina el sentimiento positivo de ' + nTotal.toLocaleString('es-BO') +
+            ' interacciones analizadas en las cuatro plataformas, dando más peso a los canales con mayor volumen. ' +
+            'Instagram y WhatsApp muestran el sentimiento más favorable; TikTok es el canal con mayor volumen pero menor índice.';
+        const summaryBreakdown = document.getElementById('summaryBreakdown');
+        resumenPlataformas.forEach(p => {
+            const row = document.createElement('div');
+            row.className = 'summary-row';
+            row.innerHTML = `<div class="lbl">${p.nombre}</div><div class="summary-bar-bg"><div class="summary-bar" style="width:${p.indice}%"></div></div><div class="v">${p.indice}%</div>`;
+            summaryBreakdown.appendChild(row);
         });
+
+        /* =========================================================
+           PARTE 2 — gráficos con Chart.js.
+           Cada uno va en try/catch: si Chart.js no cargó (CDN caído,
+           sin internet, firewall), se muestra un aviso en su lugar
+           en vez de dejar el bloque vacío y sin explicación.
+           ========================================================= */
+
+        function chartFallback(canvasId, mensaje) {
+            const canvas = document.getElementById(canvasId);
+            if (!canvas) return;
+            const box = canvas.closest('.chart-box') || canvas.parentElement;
+            box.innerHTML = `<div style="height:100%;display:flex;align-items:center;justify-content:center;
+    font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--bad);text-align:center;padding:0 16px;">
+    ⚠ ${mensaje}</div>`;
+        }
+
+        if (typeof Chart === 'undefined') {
+            ['gaugeChart', 'lineChart', 'donutChart', 'reachChart', 'tierChart'].forEach(id => {
+                chartFallback(id, 'Chart.js no cargó — revisa tu conexión a internet o desbloquea cdnjs.cloudflare.com');
+            });
+            document.getElementById('gaugeNum').innerHTML = '—<sup>/100</sup>';
+        } else {
+
+            try {
+                const indiceGeneral = 66;
+                new Chart(document.getElementById('gaugeChart'), {
+                    type: 'doughnut',
+                    data: { datasets: [{ data: [indiceGeneral, 100 - indiceGeneral], backgroundColor: [COLORS.gold, 'rgba(251,249,245,0.18)'], borderWidth: 0, circumference: 180, rotation: 270, cutout: '78%' }] },
+                    options: { responsive: false, plugins: { legend: { display: false }, tooltip: { enabled: false } } }
+                });
+                document.getElementById('gaugeNum').innerHTML = indiceGeneral + '<sup>/100</sup>';
+                document.getElementById('gaugeDelta').textContent = '▲ +4.2 pts vs. semana anterior';
+            } catch (e) { console.error('gaugeChart:', e); chartFallback('gaugeChart', 'No se pudo dibujar el gauge'); }
+
+            try {
+                const days = 28;
+                const labels = Array.from({ length: days }, (_, i) => {
+                    const d = new Date(2026, 5, 29 + i);
+                    return d.toLocaleDateString('es-BO', { day: '2-digit', month: '2-digit' });
+                });
+                new Chart(document.getElementById('lineChart'), {
+                    type: 'line',
+                    data: {
+                        labels, datasets: [
+                            { label: 'Facebook', data: seededTrend(days, 55, 0.35, 3), borderColor: COLORS.facebook, backgroundColor: 'transparent', tension: 0.35, pointRadius: 0, borderWidth: 2 },
+                            { label: 'Instagram', data: seededTrend(days, 60, 0.45, 3.5), borderColor: COLORS.instagram, backgroundColor: 'transparent', tension: 0.35, pointRadius: 0, borderWidth: 2 },
+                            { label: 'TikTok', data: seededTrend(days, 50, 0.10, 4.5), borderColor: COLORS.tiktok, backgroundColor: 'transparent', tension: 0.35, pointRadius: 0, borderWidth: 2 },
+                            { label: 'WhatsApp', data: seededTrend(days, 62, 0.30, 3), borderColor: COLORS.whatsapp, backgroundColor: 'transparent', tension: 0.35, pointRadius: 0, borderWidth: 2 },
+                        ]
+                    },
+                    options: {
+                        responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
+                        plugins: { legend: { position: 'bottom', labels: { boxWidth: 8, boxHeight: 8, usePointStyle: true, font: { family: 'Inter', size: 11 } } } },
+                        scales: {
+                            x: { ticks: { maxTicksLimit: 7, font: { family: 'JetBrains Mono', size: 10 } }, grid: { display: false } },
+                            y: { min: 0, max: 100, ticks: { font: { family: 'JetBrains Mono', size: 10 }, callback: v => v + '%' }, grid: { color: 'rgba(28,24,60,0.06)' } }
+                        }
+                    }
+                });
+            } catch (e) { console.error('lineChart:', e); chartFallback('lineChart', 'No se pudo dibujar la evolución del índice'); }
+
+            try {
+                new Chart(document.getElementById('donutChart'), {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Facebook', 'Instagram', 'TikTok', 'WhatsApp (reacciones)'],
+                        datasets: [{ data: [3214, 5802, 9447, 1120], backgroundColor: [COLORS.facebook, COLORS.instagram, COLORS.tiktok, COLORS.whatsapp], borderWidth: 2, borderColor: '#FBF9F5' }]
+                    },
+                    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { boxWidth: 8, boxHeight: 8, usePointStyle: true, font: { family: 'Inter', size: 11 } } } } }
+                });
+            } catch (e) { console.error('donutChart:', e); chartFallback('donutChart', 'No se pudo dibujar la distribución'); }
+
+            try {
+                new Chart(document.getElementById('reachChart'), {
+                    type: 'bar',
+                    data: {
+                        labels: ['Biblioteca 24h', 'Plan de becas', 'Wifi campus', 'Movilidad estudiantil'],
+                        datasets: [{ data: [18400, 26100, 12750, 9600], backgroundColor: COLORS.horizon, borderRadius: 6, maxBarThickness: 34 }]
+                    },
+                    options: {
+                        responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
+                        scales: { x: { grid: { display: false }, ticks: { font: { family: 'Inter', size: 10.5 } } }, y: { ticks: { font: { family: 'JetBrains Mono', size: 10 } }, grid: { color: 'rgba(28,24,60,0.06)' } } }
+                    }
+                });
+            } catch (e) { console.error('reachChart:', e); chartFallback('reachChart', 'No se pudo dibujar el alcance'); }
+
+            try {
+                new Chart(document.getElementById('tierChart'), {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Conversaciones usadas', 'Disponible en tier actual'],
+                        datasets: [{ data: [640, 1000 - 640], backgroundColor: [COLORS.dawn, 'rgba(28,24,60,0.08)'], borderWidth: 0, cutout: '72%' }]
+                    },
+                    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { boxWidth: 8, boxHeight: 8, usePointStyle: true, font: { family: 'Inter', size: 11 } } } } }
+                });
+            } catch (e) { console.error('tierChart:', e); chartFallback('tierChart', 'No se pudo dibujar el tier de WhatsApp'); }
+
+        }
     </script>
 
 </body>
